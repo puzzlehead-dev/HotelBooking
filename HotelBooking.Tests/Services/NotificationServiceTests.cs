@@ -131,6 +131,24 @@ public class NotificationServiceTests : IDisposable
         Assert.Throws<ArgumentException>(() => service.GetByUser("   "));
     }
 
+    [Fact]
+    public void GetByUser_FileContainsDefaultDate_DoesNotThrowAndSkipsBadLine()
+    {
+        // Регрессия: до фикса NotificationRepository.TryParse
+        // строка с 0001-01-01 роняла GetByUser -> LoadAll.
+        File.WriteAllLines(_path, new[]
+        {
+            "alice|0001-01-01|bad",
+            "alice|2026-09-20|ok"
+        });
+        var service = CreateService();
+
+        var result = service.GetByUser("alice");
+
+        Assert.Single(result);
+        Assert.Equal("ok", result[0].Message);
+    }
+
     // ---------- DeleteByIndex ----------
 
     [Fact]

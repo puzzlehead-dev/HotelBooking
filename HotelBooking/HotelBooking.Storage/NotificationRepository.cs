@@ -77,7 +77,14 @@ namespace HotelBooking.Storage
             {
                 return false;
             }
-            notification = new Notification(userName, date, message);
+            try
+            {
+                notification = new Notification(userName, date, message);
+            }
+            catch (ArgumentException)
+            {
+                return false;
+            }
             return true;
         }
 

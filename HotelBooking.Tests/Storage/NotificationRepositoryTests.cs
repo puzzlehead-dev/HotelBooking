@@ -135,6 +135,21 @@ public class NotificationRepositoryTests : IDisposable
     }
 
     [Fact]
+    public void LoadAll_LineWithDefaultDate_SkipsLine()
+    {
+        WriteFile(
+            "alice|0001-01-01|bad",
+            "bob|2026-09-20|ok");
+        var repo = new NotificationRepository(_path);
+
+        var list = repo.LoadAll(out var skipped);
+
+        Assert.Single(list);
+        Assert.Equal("bob", list[0].UserName);
+        Assert.Equal(1, skipped);
+    }
+
+    [Fact]
     public void LoadAll_LineWithExtraSpaces_ParsesCorrectly()
     {
         WriteFile("  alice  |  2026-09-20  |  msg  ");
@@ -250,4 +265,6 @@ public class NotificationRepositoryTests : IDisposable
         Assert.Single(lines);
         Assert.Equal("alice|2026-09-21|new", lines[0]);
     }
+
+
 }
