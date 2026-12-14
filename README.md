@@ -10,21 +10,12 @@ A console hotel booking system built with C# / .NET 9.
 
 ## Features
 
-- Registration and login (user / administrator).
+- Registration and login (user / admin).
+- Book a room and cancel a booking.
+- View available rooms for a date range.
+- Notifications about booking status.
+- **Admin:** approve / reject requests, manage rooms, view all bookings.
 - Automatic completion of overdue bookings on startup.
-- **User:**
-  - Book a room: choose room type, start date, and number of days.
-  - Cancel own booking (before or after approval).
-  - View available room types for a given date or date range.
-  - Receive notifications from the administrator about booking status.
-  - View personal booking history.
-  - View all personal bookings with sorting and filtering.
-- **Administrator:**
-  - Manage unprocessed booking requests (approve / reject).
-  - Cancel an approved user booking.
-  - View rooms with sorting, filtering, and search.
-  - Add rooms, change status (open / closed), delete rooms.
-  - View all bookings with sorting, filtering, and search.
 
 ## Tech Stack
 
@@ -45,17 +36,18 @@ Ways to run:
 
 ## Project Structure
 
+`HotelBooking/` — main project, layers inside:
+
+```text
+HotelBooking/
+├── HotelBooking.Domain/       # entities and enums
+├── HotelBooking.Storage/      # file-based data access
+├── HotelBooking.Services/     # business logic
+├── HotelBooking.UIConsole/    # console menus
+└── Program.cs                 # entry point, dependency wiring
 ```
-HotelBooking.sln
-├── HotelBooking/
-│   ├── HotelBooking.Domain/       # entities and enums
-│   ├── HotelBooking.Storage/      # data (files)
-│   ├── HotelBooking.Services/     # business logic
-│   ├── HotelBooking.UIConsole/    # console menus
-│   └── Program.cs                 # entry point, dependency wiring
-├── HotelBooking.Tests/            # xUnit tests
-└── docs/                          # UML diagrams
-```
+
+`HotelBooking.Tests/` — xUnit tests. `docs/` — UML diagrams.
 
 ## Architecture
 
@@ -85,7 +77,7 @@ dotnet test
 
 ## Status
 
-Educational project. Some decisions are intentional for the current scope: file-based storage instead of a database, plain-text passwords, no DI container. See [TECHDEBT.md](TECHDEBT.md) for the improvement plan.
+Built with C# / .NET 9. See [TECHDEBT.md](TECHDEBT.md) for known limitations and the improvement plan (stages A/B/C).
 
 ## License
 
