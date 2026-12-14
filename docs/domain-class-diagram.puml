@@ -81,11 +81,25 @@ enum RequestSortField
   RoomNumber
 }
 
+enum RoomSortField
+{
+  Number
+  Type
+}
+
 enum Role
 {
   User
   Admin
 }
+
+note right of RequestSortField
+  Used by RequestService.Sort as a parameter
+end note
+
+note right of RoomSortField
+  Used by RoomService.Sort as a parameter
+end note
 
 Room --> RoomType
 Room --> RoomStatus
