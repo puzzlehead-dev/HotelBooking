@@ -15,9 +15,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\HotelBooking\HotelBooking.csproj" />
+    <ProjectReference Include="..\HotelBooking\HotelBooking.Domain\HotelBooking.Domain.csproj" />
+	<ProjectReference Include="..\HotelBooking\HotelBooking.Storage\HotelBooking.Storage.csproj" />
+	<ProjectReference Include="..\HotelBooking\HotelBooking.Services\HotelBooking.Services.csproj" />
   </ItemGroup>
-
+	
   <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>

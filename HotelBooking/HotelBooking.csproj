@@ -1,10 +1,20 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
-  <PropertyGroup>
-    <OutputType>Exe</OutputType>
-    <TargetFramework>net9.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
-
+	
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net9.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+	</PropertyGroup>
+	<ItemGroup>
+		<Compile Include="Program.cs" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="HotelBooking.Domain\HotelBooking.Domain.csproj" />
+		<ProjectReference Include="HotelBooking.Storage\HotelBooking.Storage.csproj" />
+		<ProjectReference Include="HotelBooking.Services\HotelBooking.Services.csproj" />
+		<ProjectReference Include="HotelBooking.UIConsole\HotelBooking.UIConsole.csproj" />
+	</ItemGroup>
+	
 </Project>
